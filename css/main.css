@@ -315,13 +315,8 @@
     padding: 0;
   }
 
-  .catalog__item + .catalog__item {
-    margin-block-start: var(--space-l);
-  }
-
   /* --- Картка товару --- */
   .product-card {
-    max-inline-size: 40rem;
     background-color: var(--color-surface);
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-m);
@@ -346,9 +341,7 @@
   .product-card__image {
     display: block;
     inline-size: 100%;
-    max-inline-size: 24rem;
     border-radius: var(--radius-s);
-    margin-block-end: var(--space-m);
   }
 
   .product-card__details dt {
@@ -356,9 +349,9 @@
     color: var(--color-text-muted);
   }
 
-  .product-card__details dd {
-    margin-inline-start: 0;
-    margin-block-end: var(--space-s);
+  .product-card__details dd,
+  .product-card__meta dd {
+    margin: 0;
   }
 
   .product-card__price data,
@@ -1041,6 +1034,91 @@
   .chip:has(.chip__input:focus-visible) {
     outline: 3px solid var(--color-focus);
     outline-offset: 2px;
+  }
+
+  /* --- Перелік карток: ряди з перенесенням ---
+     Тимчасове рішення: у ЛР 7 буде замінено сіткою Grid. Відома проблема:
+     картки останнього неповного ряду розтягуються ширше за решту. */
+  .catalog__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-l);
+  }
+
+  .catalog__item {
+    flex: 1 1 17rem;            /* бажана ширина 17rem, ріст і стискання нарівні */
+    display: flex;              /* картка розтягується на всю висоту ряду */
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  /* --- Картка товару: гнучкий контейнер-стовпчик --- */
+  .product-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    min-inline-size: 0;
+  }
+
+  .product-card__title,
+  .product-card__description {
+    margin: 0;
+  }
+
+  .product-card__title {
+    overflow-wrap: anywhere;    /* довга назва переноситься, а не розпирає картку */
+  }
+
+  /* Нижня частина картки притиснута донизу: зовнішній відступ auto
+     забирає весь вільний простір над нею */
+  .product-card__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    margin-block-start: auto;
+    padding-block-start: var(--space-m);
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+
+  /* Бейдж категорії й позначка наявності в рядок, по центру */
+  .product-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-m);
+    margin: 0;
+  }
+
+  /* Ціна, залишок і дата: пари «назва - значення» в рядок із перенесенням */
+  .product-card__details {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-xs) var(--space-l);
+    margin: 0;
+  }
+
+  .product-card__detail {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-card__detail:has(.product-card__price) {
+    flex-basis: 100%;           /* ціна окремим рядком, залишок і дата - поруч під нею */
+  }
+
+  .product-card__more {
+    align-self: flex-start;     /* посилання не розтягується на всю ширину */
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    font-weight: 600;
+  }
+
+  .product-card__more::after {
+    content: " ›";
+    white-space: pre;
   }
 
   /* --- кінець блоку компонування --- */
