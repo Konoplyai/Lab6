@@ -2,6 +2,8 @@
    Грядка — таблиця стилів проєкту
    Автор: Конопля Іван, ІН-42/1
    Порядок шарів: reset → base → components → utilities.
+   ЛР 6: компонування компонентів засобами Flexbox (окремий
+   блок шару components наприкінці файлу).
    Правила пізнішого шару перемагають правила ранішого
    незалежно від специфічності селекторів.
    ========================================================= */
@@ -207,7 +209,6 @@
   }
 
   .site-header__brand {
-    margin-block-end: var(--space-s);
     color: var(--color-text-muted);
   }
 
@@ -230,14 +231,7 @@
     padding: 0;
   }
 
-  .site-nav__list li {
-    display: inline-block;
-    margin-block: 0;
-    margin-inline-end: var(--space-s);
-  }
-
   .site-nav__list a {
-    display: inline-block;
     min-block-size: 2.75rem;
     padding: var(--space-s) var(--space-m);
     border-radius: var(--radius-pill);
@@ -270,13 +264,8 @@
     font-size: var(--text-s);
   }
 
-  .breadcrumbs__list li {
-    display: inline;
-  }
-
   .breadcrumbs__list li + li::before {
     content: "›";
-    margin-inline: var(--space-s);
     color: var(--color-text-muted);
   }
 
@@ -651,7 +640,6 @@
 
   .site-footer__contacts {
     font-style: normal;
-    margin-block-end: var(--space-m);
   }
 
   .site-footer a {
@@ -844,6 +832,128 @@
     border-block-start: var(--border-width) solid var(--color-border);
     margin-block-start: var(--space-xl);
   }
+}
+
+/* ---------- Шар components: компонування Flexbox (ЛР 6) ----------
+   Одновимірне компонування: рядок або стовпчик. Відступи між
+   гнучкими елементами задаються лише через gap; order і зворотні
+   напрямки не використовуються, тож візуальний порядок збігається
+   з порядком у розмітці. */
+@layer components {
+
+  /* --- Шапка: назва, меню, пошук в одному рядку з перенесенням --- */
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-l);
+  }
+
+  .site-header__brand {
+    margin: 0;
+    min-inline-size: 0;
+  }
+
+  .site-header__search {
+    flex: 1 1 14rem;
+    max-inline-size: 24rem;
+    margin-inline-start: auto;  /* поглинає вільний простір і притискає пошук до кінця рядка */
+  }
+
+  /* Рядок «поле - дія»: поле росте, кнопка зберігає свій розмір */
+  .search-form {
+    display: flex;
+    gap: var(--space-s);
+  }
+
+  .search-form__input {
+    flex: 1 1 auto;
+    min-inline-size: 0;         /* поле може стискатися менше за свою стандартну ширину */
+    min-block-size: 2.75rem;
+    padding: var(--space-s) var(--space-m);
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-s);
+  }
+
+  .search-form__input:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 1px;
+    border-color: var(--color-focus);
+  }
+
+  .search-form__button {
+    flex: none;
+    margin: 0;
+  }
+
+  /* --- Основна навігація: пункти в рядок --- */
+  .site-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  .site-nav__list li {
+    margin: 0;
+  }
+
+  .site-nav__list a {
+    display: flex;
+    align-items: center;        /* текст по центру висоти кнопки-пункту */
+  }
+
+  /* --- Хлібні крихти: рядок із перенесенням --- */
+  .breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-s);
+  }
+
+  /* Пункт разом зі своїм роздільником - один гнучкий елемент,
+     тому роздільник не переноситься окремо від пункту */
+  .breadcrumbs__list li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    margin: 0;
+    min-inline-size: 0;
+  }
+
+  .breadcrumbs__list a {
+    overflow-wrap: anywhere;
+  }
+
+  /* --- Підвал: блоки вздовж рядка, перенесення на вузькому екрані --- */
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-m) var(--space-xl);
+  }
+
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-l);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-footer__links li {
+    margin: 0;
+  }
+
+  .site-footer__copyright {
+    flex-basis: 100%;           /* завжди окремим рядком унизу */
+    margin: 0;
+  }
+
+  /* --- кінець блоку компонування --- */
 }
 
 /* ---------- Шар base: темна тема ----------
