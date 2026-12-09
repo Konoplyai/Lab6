@@ -650,8 +650,7 @@
 
 /* ---------- Шар components: форми ---------- */
 @layer components {
-  .form,
-  .filters__form {
+  .form {
     max-inline-size: 40rem;
   }
 
@@ -753,7 +752,6 @@
 
   /* Прапорці й перемикачі */
   .form__check,
-  .filters__group input,
   .filters__field input[type="checkbox"] {
     accent-color: var(--color-accent);
     inline-size: 1.25rem;
@@ -766,18 +764,6 @@
     display: inline-block;
     margin-inline-end: var(--space-m);
     padding-block: var(--space-s);
-  }
-
-  /* Категорії фільтра — кожен перемикач із підписом на окремому рядку,
-     щоб перемикач не відривався від свого підпису під час перенесення */
-  .filters__group label {
-    display: inline;
-  }
-
-  .filters__group label::after {
-    content: "";
-    display: block;
-    margin-block-end: var(--space-s);
   }
 
   /* Кнопки */
@@ -951,6 +937,110 @@
   .site-footer__copyright {
     flex-basis: 100%;           /* завжди окремим рядком унизу */
     margin: 0;
+  }
+
+  /* --- Панель фільтрів: поля в рядок із перенесенням --- */
+  .filters__form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;      /* поля різної висоти вирівняні по нижньому краю */
+    gap: var(--space-m) var(--space-l);
+  }
+
+  .filters__field,
+  .filters__group,
+  .filters__actions {
+    margin: 0;
+  }
+
+  .filters__field--search {
+    flex: 2 1 16rem;            /* пошук удвічі охочіше забирає вільний простір */
+  }
+
+  .filters__field--sort {
+    flex: 1 1 12rem;
+  }
+
+  .filters__group {
+    flex: 1 1 100%;             /* група категорій завжди окремим рядком */
+    min-inline-size: 0;
+  }
+
+  .filters__field--check {
+    display: flex;
+    align-items: center;        /* прапорець по центру висоти підпису */
+    gap: var(--space-s);
+    min-block-size: 2.75rem;
+  }
+
+  .filters__field--check input[type="checkbox"] {
+    flex: none;
+    margin: 0;
+  }
+
+  .filters__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin-inline-start: auto;  /* кнопки притиснуті до кінця рядка */
+  }
+
+  .filters__actions button {
+    margin: 0;
+  }
+
+  /* --- Чипи категорій на основі перемикачів --- */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    padding-block-end: var(--space-s);
+  }
+
+  .chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-block-size: 2.75rem;
+    padding: var(--space-xs) var(--space-m);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Поле приховане візуально, але лишається у фокусі й дереві доступності
+     (display: none вилучило б його і з того, і з іншого) */
+  .chip__input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .chip:hover {
+    border-color: var(--color-text);
+    background-color: var(--color-surface-alt);
+  }
+
+  /* Вибраний чип: колір + значок, а не лише колір */
+  .chip:has(.chip__input:checked) {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .chip:has(.chip__input:checked)::before {
+    content: "✔";
+  }
+
+  .chip:has(.chip__input:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
   }
 
   /* --- кінець блоку компонування --- */
