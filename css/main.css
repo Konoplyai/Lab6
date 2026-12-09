@@ -741,14 +741,6 @@
     accent-color: var(--color-accent);
     inline-size: 1.25rem;
     block-size: 1.25rem;
-    vertical-align: middle;
-    margin-inline-end: var(--space-xs);
-  }
-
-  .form__group--inline label {
-    display: inline-block;
-    margin-inline-end: var(--space-m);
-    padding-block: var(--space-s);
   }
 
   /* Кнопки */
@@ -764,7 +756,6 @@
     border-radius: var(--radius-s);
     font-weight: 700;
     cursor: pointer;
-    margin-inline-end: var(--space-s);
   }
 
   .button--primary,
@@ -1177,6 +1168,51 @@
 
   .product__detail .product__category {
     flex: none;                 /* бейдж не розтягується на всю ширину */
+  }
+
+  /* --- Форми: група перемикачів у рядок --- */
+  .form__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-l);
+    padding-block-end: var(--space-s);
+  }
+
+  .form__option {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-block-size: 2.75rem;
+  }
+
+  /* Прапорець і підпис по центру поперечної осі */
+  .form__field--check {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  .form__check {
+    flex: none;                 /* прапорець не стискається поруч із довгим підписом */
+    margin: 0;
+  }
+
+  /* Кнопки форми: основна й другорядна дії поруч, перенесення на вузькому екрані */
+  .form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-m);
+  }
+
+  /* --- Таблиця адміністрування: дії в рядок у клітинці.
+     Сама таблиця не перебудовується, табличну семантику збережено --- */
+  .row-actions {
+    display: flex;
+    gap: var(--space-m);        /* без перенесення: дії завжди в один рядок */
+  }
+
+  .data-table__num {
+    white-space: nowrap;        /* «349 ₴» не розривається між числом і знаком гривні */
   }
 
   /* --- кінець блоку компонування --- */
