@@ -415,8 +415,7 @@
 
   /* --- Сторінка деталей --- */
   .product__figure {
-    margin-inline: 0;
-    margin-block: var(--space-l);
+    margin: 0;
   }
 
   .product__image {
@@ -457,14 +456,7 @@
   }
 
   .product__details dd {
-    margin-inline-start: 0;
-    padding-block-end: var(--space-s);
-    margin-block-end: var(--space-s);
-    border-block-end: var(--border-width) solid var(--color-surface-alt);
-  }
-
-  .product__details dd:last-of-type {
-    border-block-end: 0;
+    margin: 0;
   }
 
   .product__back a::before {
@@ -1119,6 +1111,72 @@
   .product-card__more::after {
     content: " ›";
     white-space: pre;
+  }
+
+  /* --- Блок «На цій сторінці»: посилання в рядок із перенесенням --- */
+  .page-toc__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-l);
+    list-style: none;
+    margin-block: 0 var(--space-s);
+    padding: 0;
+  }
+
+  .page-toc__list li {
+    margin: 0;
+  }
+
+  /* --- Сторінка деталей: зображення й характеристики поруч --- */
+  .product__overview {
+    display: flex;
+    flex-wrap: wrap;            /* коли ширини бракує, блоки стають один під одним */
+    align-items: flex-start;
+    gap: var(--space-l) var(--space-xl);
+    margin-block: var(--space-l);
+  }
+
+  .product__overview .product__figure {
+    flex: 3 1 22rem;
+    min-inline-size: 0;
+  }
+
+  .product__characteristics {
+    flex: 2 1 20rem;
+    min-inline-size: 0;
+  }
+
+  .product__characteristics h2 {
+    margin-block-start: 0;
+  }
+
+  /* Пара «назва - значення» в рядок; назви однакової ширини,
+     тож значення вирівняні по одній вертикалі. Сам список
+     визначень лишається звичайним блоком */
+  .product__detail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-xs) var(--space-m);
+    padding-block: var(--space-s);
+    border-block-end: var(--border-width) solid var(--color-surface-alt);
+  }
+
+  .product__detail:last-child {
+    border-block-end: 0;
+  }
+
+  .product__detail dt {
+    flex: 0 0 9rem;
+  }
+
+  .product__detail dd {
+    flex: 1 1 10rem;
+    min-inline-size: 0;
+  }
+
+  .product__detail .product__category {
+    flex: none;                 /* бейдж не розтягується на всю ширину */
   }
 
   /* --- кінець блоку компонування --- */
