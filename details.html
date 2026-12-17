@@ -22,6 +22,11 @@
         <li><a href="./about.html">Про проєкт</a></li>
       </ul>
     </nav>
+    <form class="site-header__search search-form" action="./index.html" method="get" role="search" aria-label="Пошук товарів">
+      <label class="visually-hidden" for="site-search">Пошук товарів за назвою</label>
+      <input class="search-form__input" type="search" id="site-search" name="q" placeholder="Пошук товарів" autocomplete="off">
+      <button class="button button--primary search-form__button" type="submit">Знайти</button>
+    </form>
   </header>
 
   <main class="product-page" id="main">
@@ -234,16 +239,20 @@
   </main>
 
   <footer class="site-footer" id="contacts">
-    <h2>Контакти</h2>
-    <address class="site-footer__contacts">
-      Пошта: <a href="mailto:shop@hryadka.example">shop@hryadka.example</a><br>
-      Телефон: <a href="tel:+380000000000">+38 (000) 000-00-00</a>
-    </address>
-    <p class="site-footer__admin"><a href="./admin.html">Адміністрування</a></p>
+    <div class="site-footer__section">
+      <h2>Контакти</h2>
+      <address class="site-footer__contacts">
+        Пошта: <a href="mailto:shop@hryadka.example">shop@hryadka.example</a><br>
+        Телефон: <a href="tel:+380000000000">+38 (000) 000-00-00</a>
+      </address>
+    </div>
+    <ul class="site-footer__links">
+      <li><a href="./admin.html">Адміністрування</a></li>
+      <li><a href="#top">Нагору</a></li>
+    </ul>
     <p class="site-footer__copyright">
       <small>© <time datetime="2026">2026</time> Конопля Іван, група ІН-42/1. Навчальний проєкт з дисципліни «Клієнтські технології Web-програмування».</small>
     </p>
-    <p><a href="#top">Нагору</a></p>
   </footer>
 </body>
 </html>
