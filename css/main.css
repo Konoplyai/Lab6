@@ -114,6 +114,8 @@
     font-family: var(--font-heading);
     line-height: 1.25;
     margin-block: var(--space-l) var(--space-s);
+    overflow-wrap: break-word;    /* довге слово («Адміністрування») не виходить за екран 320 px */
+    hyphens: auto;
   }
 
   h1 {
@@ -818,6 +820,7 @@
 
   .site-header__search {
     flex: 1 1 14rem;
+    min-inline-size: 0;         /* інакше мінімальна ширина = ширина поля + кнопки, і на 320 px шапка ширша за екран */
     max-inline-size: 24rem;
     margin-inline-start: auto;  /* поглинає вільний простір і притискає пошук до кінця рядка */
   }
@@ -1213,6 +1216,19 @@
 
   .data-table__num {
     white-space: nowrap;        /* «349 ₴» не розривається між числом і знаком гривні */
+  }
+
+  /* --- Широка таблиця прокручується в межах свого блоку, а не вся сторінка
+     (вимога: на ширині 320 px немає горизонтальної прокрутки сторінки) --- */
+  .table-scroll {
+    position: relative;         /* містить і приховані підписи посилань (.visually-hidden з position: absolute) */
+    max-inline-size: 100%;
+    overflow-x: auto;
+    margin-block-end: var(--space-l);
+  }
+
+  .table-scroll .data-table {
+    margin-block-end: 0;
   }
 
   /* --- кінець блоку компонування --- */
